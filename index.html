@@ -4,15 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#08080d">
-<title>ALYZ REACTION - WhatsApp Channel Reaction</title>
+<title>ALYZ REACTION</title>
 <style>
 :root{--bg:#08080d;--text:#f5f5f7;--muted:#9a9aa8;--green:#25d366;--green2:#7df0a8;--border:rgba(255,255,255,.14);--blur:blur(28px) saturate(180%)}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{font-family:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--text);min-height:100vh;padding-bottom:40px;overflow-x:hidden;background:radial-gradient(ellipse at 20% 0%,rgba(37,211,102,.20),transparent 55%),radial-gradient(ellipse at 90% 20%,rgba(37,211,102,.10),transparent 50%),radial-gradient(ellipse at 50% 100%,rgba(0,150,80,.08),transparent 60%),var(--bg);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:var(--text);min-height:100vh;padding-bottom:40px;overflow-x:hidden;background:radial-gradient(ellipse at 20% 0%,rgba(37,211,102,.20),transparent 55%),radial-gradient(ellipse at 90% 20%,rgba(37,211,102,.10),transparent 50%),var(--bg);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button,input{font:inherit}
 button{cursor:pointer;border:0}
-::selection{background:transparent;color:inherit}
 .login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
 .login-card{width:100%;max-width:400px;padding:28px 24px;border-radius:28px;background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid var(--border);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12);position:relative;overflow:hidden;text-align:center}
 .login-card::before{content:"";position:absolute;top:-70px;left:50%;transform:translateX(-50%);width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.25),transparent 70%);pointer-events:none}
@@ -37,11 +36,7 @@ button{cursor:pointer;border:0}
 .btn-login svg{width:17px;height:17px;fill:white}
 .login-error{display:none;margin-top:12px;padding:11px;border-radius:13px;background:rgba(237,23,54,.10);border:1px solid rgba(237,23,54,.3);color:#ffb3bc;font-size:12px;line-height:1.5;text-align:center}
 .login-error.show{display:block}
-.login-foot{margin-top:18px;font-size:11px;color:#666;line-height:1.6;position:relative}
-.login-foot b{color:#999}
-.login-env-status{margin-top:12px;padding:10px;border-radius:12px;font-size:11px;line-height:1.5;text-align:center;position:relative}
-.login-env-status.ok{background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.3);color:#7df0a8}
-.login-env-status.fail{background:rgba(237,23,54,.10);border:1px solid rgba(237,23,54,.3);color:#ffb3bc}
+.login-red{margin-top:14px;text-align:center;font-size:12px;font-weight:800;color:#ff4d5e;letter-spacing:.3px;position:relative}
 .nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:900px;height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;z-index:100;background:rgba(18,18,24,.55);border:1px solid var(--border);border-radius:20px;backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
 .logo{display:flex;align-items:center;gap:11px}
 .logo-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#25d366,#0a8a3a);box-shadow:0 0 24px rgba(37,211,102,.45),inset 0 1px 0 rgba(255,255,255,.3)}
@@ -55,8 +50,6 @@ button{cursor:pointer;border:0}
 .btn-logout svg{width:13px;height:13px;fill:#ff8192}
 .main{max-width:900px;margin:auto;padding:108px 16px 20px}
 .hero{text-align:center;margin-bottom:18px}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--border);font-size:11px;font-weight:700;letter-spacing:1px;color:#ddd}
-.hero-badge svg{width:13px;height:13px;fill:#7df0a8}
 .hero h1{font-size:36px;font-weight:900;letter-spacing:-1.4px;line-height:1.1;margin:14px 0 8px}
 .hero h1 span{background:linear-gradient(90deg,#25d366,#7df0a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero p{color:var(--muted);font-size:13px;line-height:1.6;max-width:520px;margin:auto}
@@ -74,26 +67,25 @@ button{cursor:pointer;border:0}
 .input-row{display:flex;gap:8px}
 .btn-paste{flex-shrink:0;padding:0 14px;border-radius:13px;background:rgba(255,255,255,.07);border:1px solid var(--border);color:white;font-size:12px;font-weight:800;display:flex;align-items:center;gap:6px}
 .btn-paste svg{width:14px;height:14px;fill:white}
-.reaction-label{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.reaction-label span{font-size:10px;letter-spacing:1px;font-weight:800;color:#888;display:flex;align-items:center;gap:6px}
-.reaction-label span svg{width:13px;height:13px;fill:#888}
-.reaction-label b{font-size:11px;color:#7df0a8}
-.reaction-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;position:relative}
-.reaction-btn{aspect-ratio:1/1;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);font-size:22px;line-height:1}
-.reaction-btn:active{transform:scale(.92)}
-.reaction-btn.active{background:rgba(37,211,102,.20);border-color:rgba(37,211,102,.5);box-shadow:0 0 0 1px rgba(37,211,102,.4)}
-.reaction-input-box{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.28);border:1px solid rgba(37,211,102,.25);position:relative}
-.reaction-input-box input{width:100%;background:transparent;border:0;outline:none;color:white;font-size:16px;font-weight:700;letter-spacing:.3px;-webkit-user-select:text;user-select:text}
-.reaction-input-box input::placeholder{color:#666;font-weight:500;font-size:13px}
-.reaction-input-hint{display:flex;align-items:center;justify-content:space-between;margin-top:8px;font-size:11px;color:#888}
-.reaction-input-hint b{color:#7df0a8}
-.selected-preview{margin-top:12px;padding:12px 14px;border-radius:14px;background:rgba(37,211,102,.08);border:1px solid rgba(37,211,102,.18);display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative}
-.selected-preview-left{display:flex;align-items:center;gap:10px;min-width:0}
-.selected-preview-left svg{width:16px;height:16px;fill:#7df0a8;flex-shrink:0}
-.selected-preview-text{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.selected-preview-text small{display:block;font-size:11px;color:#888;font-weight:600;margin-top:1px}
-.btn-clear{flex-shrink:0;padding:7px 11px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid var(--border);color:#ddd;font-size:11px;font-weight:800}
-.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;position:relative;align-items:center}
+.emoji-section{position:relative;margin-top:4px}
+.emoji-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.emoji-head-left{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:900;color:#fff}
+.emoji-head-left span{font-size:18px}
+.emoji-max{flex-shrink:0;background:#111;color:#fff;font-size:13px;font-weight:900;padding:8px 14px;border-radius:8px;box-shadow:0 4px 0 #000}
+.emoji-input-box{display:flex;align-items:center;gap:10px;background:#eef2f7;border:3px solid #111;border-radius:14px;padding:14px 16px;box-shadow:0 5px 0 #000}
+.emoji-keyboard{font-size:26px;flex-shrink:0}
+.emoji-input-box input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#111;font-size:28px;font-weight:700;text-align:center;-webkit-user-select:text;user-select:text}
+.emoji-input-box input::placeholder{color:#999;font-size:14px;font-weight:600}
+.emoji-preview-box{margin-top:14px;background:#eef2f7;border:3px solid #111;border-radius:14px;padding:16px 16px 18px;box-shadow:0 5px 0 #000}
+.emoji-preview-title{text-align:center;font-size:14px;font-weight:800;letter-spacing:1px;color:#666;margin-bottom:14px}
+.emoji-preview-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.emoji-preview-card{aspect-ratio:1/1;background:#ffd600;border:3px solid #111;border-radius:12px;display:grid;place-items:center;font-size:42px;line-height:1;box-shadow:0 4px 0 #111;cursor:pointer}
+.emoji-preview-card:active{transform:translateY(2px);box-shadow:0 2px 0 #111}
+.emoji-preview-card.empty{background:#e2e8f0;color:#aaa;font-size:22px}
+.emoji-foot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding:0 2px}
+.emoji-count{font-size:14px;font-weight:900;color:#e85d6a}
+.emoji-hint{font-size:13px;font-weight:600;color:#999}
+.preset-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;position:relative;align-items:center}
 .preset-label{font-size:11px;color:var(--muted);font-weight:700}
 .chip{padding:8px 13px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--border);color:#ddd;font-size:12px;font-weight:700}
 .chip:active{transform:scale(.95)}
@@ -104,23 +96,16 @@ button{cursor:pointer;border:0}
 .btn-send svg{width:18px;height:18px;fill:white}
 .spinner-mini{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:white;border-radius:50%;animation:spin .7s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.note{margin-top:12px;padding:11px 13px;border-radius:13px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);font-size:11px;color:#888;line-height:1.6;display:flex;gap:8px;position:relative}
-.note svg{width:15px;height:15px;fill:#888;flex-shrink:0;margin-top:1px}
-.note b{color:#bbb}
 .result{margin-top:18px;display:none}
 .result.show{display:block;animation:fadeUp .4s ease both}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding:0 2px}
 .result-title{font-size:17px;font-weight:900}
 .result-title span{color:var(--green2)}
-.result-status{padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800;display:flex;align-items:center;gap:6px}
-.result-status svg{width:13px;height:13px}
+.result-status{padding:6px 11px;border-radius:99px;font-size:11px;font-weight:800}
 .result-status.success{background:rgba(37,211,102,.15);border:1px solid rgba(37,211,102,.4);color:#7df0a8}
-.result-status.success svg{fill:#7df0a8}
 .result-status.failed{background:rgba(237,23,54,.12);border:1px solid rgba(237,23,54,.4);color:#ff8192}
-.result-status.failed svg{fill:#ff8192}
 .result-status.loading{background:rgba(255,255,255,.08);border:1px solid var(--border);color:#ddd}
-.result-status.loading svg{fill:#ddd}
 .result-card{padding:16px;border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--border)}
 .result-meta-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
 .meta-item{padding:11px 12px;border-radius:13px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08)}
@@ -161,7 +146,7 @@ button{cursor:pointer;border:0}
 .history-empty{padding:22px;text-align:center;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid var(--border);font-size:13px;color:#888}
 .footer{margin-top:26px;text-align:center;font-size:11px;color:#666;line-height:1.6}
 .footer b{color:#999}
-@media(max-width:640px){.hero h1{font-size:30px}.reaction-grid{grid-template-columns:repeat(6,1fr)}.result-meta-grid{grid-template-columns:1fr}.nav-user span{display:none}}
+@media(max-width:640px){.hero h1{font-size:30px}.result-meta-grid{grid-template-columns:1fr}.nav-user span{display:none}.emoji-input-box input{font-size:20px}.emoji-preview-card{font-size:32px}}
 </style>
 </head>
 <body>
@@ -170,15 +155,14 @@ button{cursor:pointer;border:0}
   <div class="login-card">
     <div class="login-logo"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></div>
     <div class="login-title">ALYZ <span>REACTION</span></div>
-    <div class="login-sub">Login dulu buat kirim reaction ke<br>WhatsApp Channel.</div>
+    <div class="login-sub">Login dulu buat kirim reaction.</div>
     <div class="login-form">
-      <div class="login-field"><label><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> USERNAME</label><div class="login-input-wrap"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><input id="loginUser" type="text" placeholder="Username App" autocomplete="username"></div></div>
-      <div class="login-field"><label><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.21-1.79-4-4-4S9 3.79 9 6v2H8c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg> PASSWORD</label><div class="login-input-wrap"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.21-1.79-4-4-4S9 3.79 9 6v2H8c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><input id="loginPass" type="password" placeholder="Password App" autocomplete="current-password"><button class="login-eye" onclick="togglePass()" type="button"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button></div></div>
+      <div class="login-field"><label><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg> USERNAME</label><div class="login-input-wrap"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><input id="loginUser" type="text" placeholder="Username" autocomplete="username"></div></div>
+      <div class="login-field"><label><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.21-1.79-4-4-4S9 3.79 9 6v2H8c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg> PASSWORD</label><div class="login-input-wrap"><svg viewBox="0 0 24 24"><path d="M18 8h-1V6c0-2.21-1.79-4-4-4S9 3.79 9 6v2H8c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg><input id="loginPass" type="password" placeholder="Password" autocomplete="current-password"><button class="login-eye" onclick="togglePass()" type="button"><svg viewBox="0 0 24 24"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></button></div></div>
       <div class="login-error" id="loginError"></div>
       <button class="btn-login" id="btnLogin" onclick="doLogin()"><svg viewBox="0 0 24 24"><path d="M11 7L9.6 8.4l2.6 2.6H2v2h10.2l-2.6 2.6L11 17l5-5-5-5zm9 12h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-8v2h8v14z"/></svg> MASUK</button>
-      <div class="login-env-status" id="envStatus">Memeriksa Env Vercel...</div>
+      <div class="login-red">MASUKAN USERNAME DAN PASSWORD</div>
     </div>
-    <div class="login-foot"><b>ALYZ REACTION</b> - WhatsApp Channel<br>Verifikasi Access</div>
   </div>
 </div>
 
@@ -188,140 +172,73 @@ button{cursor:pointer;border:0}
     <div class="nav-right"><div class="nav-user"><svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg><span id="navUsername">User</span></div><button class="btn-logout" onclick="doLogout()"><svg viewBox="0 0 24 24"><path d="M16 13v-2H7V8l-5 4 5 4v-3h9zM20 3h-8v2h8v14h-8v2h8c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg> KELUAR</button></div>
   </nav>
   <main class="main">
-    <div class="hero"><div class="hero-badge"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> WHATSAPP CHANNEL • API PISAH</div><h1>Kirim Reaction<br><span>ke Channel WA.</span></h1><p>Emoji bebas terserah lu. Kalo lebih dari 1, pisah pakai koma.</p><div class="stats-row"><div class="stat-mini"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Limit: <b id="statLimit">-</b></div><div class="stat-mini"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg> Respon Terakhir: <b id="statTime">-</b></div><div class="stat-mini"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Status: <b id="statStatus">Siap</b></div></div></div>
+    <div class="hero"><h1>Kirim Reaction<br><span>ke Channel WA.</span></h1><p>Tempel link Channel, ketik emoji, kirim.</p><div class="stats-row"><div class="stat-mini"><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> Limit: <b id="statLimit">-</b></div><div class="stat-mini"><svg viewBox="0 0 24 24"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67z"/></svg> Respon Terakhir: <b id="statTime">-</b></div><div class="stat-mini"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg> Status: <b id="statStatus">Siap</b></div></div></div>
     <div class="glass">
       <div class="field"><label><svg viewBox="0 0 24 24"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg> LINK CHANNEL WHATSAPP</label><div class="input-row"><input id="channelUrl" type="text" value="https://whatsapp.com/channel/0029VbCs8W9LNSa0tUcECb3E/124"><button class="btn-paste" onclick="pasteUrl()"><svg viewBox="0 0 24 24"><path d="M19 2h-4.18C14.4.84 13.3 0 12 0c-1.3 0-2.4.84-2.82 2H5c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 0c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm7 18H5V4h14v16z"/></svg> TEMPEL</button></div></div>
-
-      <div class="field">
-        <div class="reaction-label"><span><svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> PILIH REACTION / KETIK BEBAS</span><b id="reactionCount">4 dipilih</b></div>
-        <div class="reaction-grid" id="reactionGrid"></div>
-
-        <div class="reaction-input-box">
-          <input id="reactionInput" type="text" value="🗿,🤤,🥰,🤍" placeholder="Ketik bebas: 🗿 atau 🗿,🤤,🥰,🤍" autocomplete="off">
-          <div class="reaction-input-hint"><span>1 emoji = <b>🗿</b> • Lebih dari 1 = <b>🗿,🤤,🥰,🤍</b> • Pisah koma, tanpa spasi</span><span id="reactionCount2">4 emoji</span></div>
-        </div>
-
-        <div class="selected-preview"><div class="selected-preview-left"><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg><div class="selected-preview-text"><span id="selectedEmoji">🗿 🤤 🥰 🤍</span><small id="selectedRaw">🗿,🤤,🥰,🤍 • akan dikirim persis kayak gini</small></div></div><button class="btn-clear" onclick="clearReaction()">Hapus</button></div>
+      <div class="emoji-section">
+        <div class="emoji-head"><div class="emoji-head-left"><span>😊</span> EMOJI REACTION (MANUAL INPUT)</div><div class="emoji-max">MAX 4</div></div>
+        <div class="emoji-input-box"><div class="emoji-keyboard">⌨️</div><input id="reactionInput" type="text" value="😭,🗿,👍,😱" placeholder="😭,🗿,👍,😱" autocomplete="off"></div>
+        <div class="emoji-preview-box"><div class="emoji-preview-title">PREVIEW</div><div class="emoji-preview-grid" id="previewGrid"><div class="emoji-preview-card" data-index="0">😭</div><div class="emoji-preview-card" data-index="1">🗿</div><div class="emoji-preview-card" data-index="2">👍</div><div class="emoji-preview-card" data-index="3">😱</div></div></div>
+        <div class="emoji-foot"><div class="emoji-count" id="emojiCount">4/4 EMOJI</div><div class="emoji-hint">Pisahkan dengan koma (,)</div></div>
       </div>
-
-      <div class="preset-row"><span class="preset-label">PRESET:</span><button class="chip" data-preset="🗿,🤤,🥰,🤍" onclick="setPreset(this)">🗿 🤤 🥰 🤍 • Contoh API</button><button class="chip" data-preset="❤️,🔥,😍" onclick="setPreset(this)">❤️ 🔥 😍 • Love</button><button class="chip" data-preset="😂,🤣,😅" onclick="setPreset(this)">😂 🤣 😅 • Ngakak</button><button class="chip" data-preset="👍,🙏,👏" onclick="setPreset(this)">👍 🙏 👏 • Support</button><button class="chip" data-preset="💀,😂,🔥" onclick="setPreset(this)">💀 😂 🔥 • Random</button></div>
+      <div class="preset-row"><span class="preset-label">PRESET:</span><button class="chip" data-preset="😭,🗿,👍,😱" onclick="setPreset(this)">😭 🗿 👍 😱</button><button class="chip" data-preset="🗿,🤤,🥰,🤍" onclick="setPreset(this)">🗿 🤤 🥰 🤍</button><button class="chip" data-preset="❤️,🔥,😍" onclick="setPreset(this)">❤️ 🔥 😍</button><button class="chip" data-preset="😂,🤣,😅" onclick="setPreset(this)">😂 🤣 😅</button></div>
       <button class="btn-send" id="btnSend" onclick="sendReaction()"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg> KIRIM REACTION</button>
       <div class="loading-bar" id="loadingBar"><div class="loading-bar-track"><div class="loading-bar-fill" id="loadingFill"></div></div><div class="loading-bar-text"><span id="loadingText">Mengirim...</span><span id="loadingPct">0%</span></div></div>
-      <div class="note"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg><span><b>Aturan Emoji:</b> Bebas emoji apa aja. 1 = <b>🗿</b> • Lebih dari 1 = <b>🗿,🤤,🥰,🤍</b> • Pisah koma. Alur: HTML → /api/rch → Worker → NexaDev.</span></div>
     </div>
     <div class="error" id="mainError"></div>
     <div class="result" id="resultBox"><div class="result-head"><div class="result-title">Hasil <span>Pengiriman</span></div><div class="result-status loading" id="resultStatus">MENGIRIM</div></div><div class="result-card"><div class="result-meta-grid"><div class="meta-item"><span>AUTHOR</span><b id="rAuthor">-</b></div><div class="meta-item"><span>REACTION</span><b id="rReaction">-</b></div><div class="meta-item"><span>RESPONSE TIME</span><b id="rTime">-</b></div><div class="meta-item"><span>LIMIT</span><b id="rLimit">-</b></div></div><div class="result-msg"><b>URL TARGET</b><span id="rUrl">-</span></div><div class="result-msg" style="margin-top:10px"><b>PESAN SERVER</b><span id="rMessage">-</span></div><div class="result-actions"><button class="btn-small btn-white" onclick="sendReaction()"><svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg> KIRIM LAGI</button><button class="btn-small btn-ghost" onclick="copyResult()"><svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg> SALIN HASIL</button></div></div></div>
     <div class="history"><div class="history-head"><div class="history-title">Riwayat <span>Reaction</span></div><button class="history-clear" onclick="clearHistory()">Hapus Semua</button></div><div class="history-list" id="historyList"><div class="history-empty">Belum ada riwayat.</div></div></div>
-    <div class="footer"><b>ALYZ REACTION</b> - WhatsApp Channel Reaction<br>HTML pisah dari API NEXA • Emoji bebas, pisah koma</div>
+    <div class="footer"><b>ALYZ REACTION</b></div>
   </main>
 </div>
 
 <script>
-// ===== FRONTEND ONLY - GAK ADA API_KEY, GAK ADA URL NEXA =====
-// HTML cuma ngomong ke:
-// 1. GET /api/config  -> cek USERNAME_APP & PASSWORD_APP
-// 2. POST /api/rch    -> kirim { url, reaction }, key diurus server di api/rch.js
-
 let CONFIG = { USERNAME_APP: "", PASSWORD_APP: "", loaded: false };
-
 async function loadConfigFromVercel(){
   if(CONFIG.loaded) return CONFIG;
   try{
     const res = await fetch('/api/config');
     const j = await res.json();
-    if(!res.ok) throw new Error(j.error || 'Env belum lengkap');
+    if(!res.ok) throw new Error('Env belum lengkap');
     CONFIG.USERNAME_APP = j.username || "";
     CONFIG.PASSWORD_APP = j.password || "";
     CONFIG.loaded = true;
-    updateEnvStatus(true, 'Env Vercel terhubung: USERNAME_APP & PASSWORD_APP sudah ke-load.');
     return CONFIG;
-  }catch(e){
-    updateEnvStatus(false, 'Env belum ke-load: ' + e.message + ' • Set di Vercel Settings > Environment Variables lalu Redeploy.');
-    return CONFIG;
-  }
+  }catch(e){ return CONFIG; }
 }
-function updateEnvStatus(ok, msg){
-  const el = document.getElementById('envStatus');
-  if(!el) return;
-  el.className = 'login-env-status ' + (ok ? 'ok' : 'fail');
-  el.textContent = msg;
-}
-
-// ===== EMOJI BEBAS, PISAH KOMA =====
-// Contoh valid:
-// "🗿" -> ["🗿"] -> "🗿"
-// "🗿,🤤,🥰,🤍" -> ["🗿","🤤","🥰","🤍"] -> "🗿,🤤,🥰,🤍"
-// "🗿, 🤤 ,🥰,,🤍" -> dibersihin jadi "🗿,🤤,🥰,🤍"
-// "💀,😂,🔥,❤️,🫠" -> bebas, terserah lu
+const MAX_EMOJI = 4;
 function parseReaction(raw){
   if(!raw) return [];
-  return String(raw)
-    .split(',') // pisah koma
-    .map(s => s.trim()) // buang spasi
-    .filter(s => s !== '') // buang kosong
-    .filter((v,i,a) => a.indexOf(v) === i); // buang duplikat
+  return String(raw).split(',').map(s => s.trim()).filter(s => s !== '').filter((v,i,a) => a.indexOf(v) === i).slice(0, MAX_EMOJI);
 }
-function getReactionStr(){
-  const raw = document.getElementById('reactionInput').value.trim();
-  const arr = parseReaction(raw);
-  return arr.join(','); // join pakai koma, tanpa spasi
-}
-
-let selected = parseReaction("🗿,🤤,🥰,🤍");
-let history = JSON.parse(localStorage.getItem('alyz_reaction_history') || '[]');
-let lastResult = null;
-const REACTIONS = ["❤️","🔥","😍","😂","🤣","😅","👍","🙏","👏","🥰","🤍","🗿","🤤","😮","😢","😡","😭","🤯","😎","🥳","💯","✨","🎉","🙌","👀","💀","😇","🤔","😴","😈","👋","🤝","💪","🫡","😳","🥺","😋","🤗","😆","😁","😌","😔","🤩","😤","😱","🫶","❤️‍🔥","🫠"];
-
-function renderReactions(){
-  const grid = document.getElementById('reactionGrid');
-  if(!grid) return;
-  grid.innerHTML = '';
-  REACTIONS.forEach(r => {
-    const btn = document.createElement('button');
-    btn.className = 'reaction-btn' + (selected.includes(r) ? ' active' : '');
-    btn.type = 'button';
-    btn.innerHTML = '<span>' + r + '</span>';
-    btn.onclick = () => toggleReaction(r);
-    grid.appendChild(btn);
-  });
-  updateSelectedUI();
-}
-function toggleReaction(r){
-  if(selected.includes(r)){ selected = selected.filter(x => x !== r); }
-  else { selected.push(r); } // bebas, gak dibatasin jumlahnya
-  syncInputFromSelected();
-  renderReactions();
+function getReactionStr(){ return parseReaction(document.getElementById('reactionInput').value.trim()).join(','); }
+function updatePreview(){
+  const arr = parseReaction(document.getElementById('reactionInput').value);
+  const grid = document.getElementById('previewGrid');
+  const countEl = document.getElementById('emojiCount');
+  for(let i=0;i<4;i++){
+    const card = grid.children[i];
+    if(arr[i]){ card.textContent = arr[i]; card.classList.remove('empty'); }
+    else { card.textContent = '•'; card.classList.add('empty'); }
+  }
+  countEl.textContent = arr.length + '/4 EMOJI';
 }
 function setPreset(el){
-  selected = parseReaction(el.getAttribute('data-preset'));
-  syncInputFromSelected();
+  document.getElementById('reactionInput').value = el.getAttribute('data-preset');
   document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
   el.classList.add('active');
-  renderReactions();
+  updatePreview();
 }
-function clearReaction(){
-  selected = [];
-  syncInputFromSelected();
-  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  renderReactions();
-}
-function syncInputFromSelected(){
-  const inp = document.getElementById('reactionInput');
-  if(inp) inp.value = selected.join(',');
-}
-function syncSelectedFromInput(){
-  selected = parseReaction(document.getElementById('reactionInput').value);
-  renderReactions();
-}
-function updateSelectedUI(){
-  const arr = parseReaction(document.getElementById('reactionInput').value);
-  const c = document.getElementById('reactionCount'); if(c) c.textContent = arr.length + ' dipilih';
-  const c2 = document.getElementById('reactionCount2'); if(c2) c2.textContent = arr.length + ' emoji';
-  const e = document.getElementById('selectedEmoji'); if(e) e.textContent = arr.length ? arr.join(' ') : 'Belum pilih reaction';
-  const r = document.getElementById('selectedRaw'); if(r) r.textContent = arr.length ? arr.join(',') + ' • akan dikirim persis kayak gini' : 'Ketik bebas di atas atau klik reaction';
-}
+document.querySelectorAll('.emoji-preview-card').forEach(card => {
+  card.addEventListener('click', () => {
+    const idx = parseInt(card.getAttribute('data-index'));
+    const arr = parseReaction(document.getElementById('reactionInput').value);
+    arr.splice(idx, 1);
+    document.getElementById('reactionInput').value = arr.join(',');
+    updatePreview();
+  });
+});
 function togglePass(){ const inp = document.getElementById('loginPass'); inp.type = inp.type === 'password' ? 'text' : 'password'; }
-
 async function doLogin(){
   const user = document.getElementById('loginUser').value.trim();
   const pass = document.getElementById('loginPass').value;
@@ -331,27 +248,19 @@ async function doLogin(){
   const btn = document.getElementById('btnLogin');
   btn.disabled = true; btn.innerHTML = 'MEMERIKSA...';
   await loadConfigFromVercel();
-  if(!CONFIG.loaded){
-    err.textContent = 'Env Vercel belum ke-load. Cek api/config.js & Settings > Environment Variables, lalu Redeploy.';
-    err.classList.add('show');
-    btn.disabled = false; btn.innerHTML = 'MASUK';
-    return;
-  }
+  if(!CONFIG.loaded){ err.textContent = 'Username atau password salah.'; err.classList.add('show'); btn.disabled = false; btn.innerHTML = 'MASUK'; return; }
   if(user === CONFIG.USERNAME_APP && pass === CONFIG.PASSWORD_APP){
     sessionStorage.setItem('alyz_reaction_login','1');
     sessionStorage.setItem('alyz_reaction_user',user);
     showMain(user);
-  } else {
-    err.textContent = 'Username atau password salah. Cek Env USERNAME_APP & PASSWORD_APP di Vercel.';
-    err.classList.add('show');
-  }
+  } else { err.textContent = 'Username atau password salah.'; err.classList.add('show'); }
   btn.disabled = false; btn.innerHTML = 'MASUK';
 }
 function showMain(user){
   document.getElementById('pageLogin').style.display = 'none';
   document.getElementById('pageMain').style.display = 'block';
   document.getElementById('navUsername').textContent = user || 'User';
-  renderReactions(); renderHistory();
+  updatePreview(); renderHistory();
   window.scrollTo({top:0});
 }
 function doLogout(){
@@ -364,27 +273,19 @@ function doLogout(){
 }
 document.getElementById('loginUser').addEventListener('keydown', e => { if(e.key==='Enter') document.getElementById('loginPass').focus(); });
 document.getElementById('loginPass').addEventListener('keydown', e => { if(e.key==='Enter') doLogin(); });
-document.getElementById('reactionInput').addEventListener('input', () => { syncSelectedFromInput(); });
-
+document.getElementById('reactionInput').addEventListener('input', updatePreview);
 async function pasteUrl(){
   try{ const txt = await navigator.clipboard.readText(); if(txt) document.getElementById('channelUrl').value = txt; }catch(e){ document.getElementById('channelUrl').focus(); }
 }
-
+let history = JSON.parse(localStorage.getItem('alyz_reaction_history') || '[]');
+let lastResult = null;
 async function sendReaction(){
   const url = document.getElementById('channelUrl').value.trim();
   const err = document.getElementById('mainError');
   err.classList.remove('show');
   if(!url || !url.includes('whatsapp.com/channel')){ err.textContent = 'Tempel link Channel WhatsApp yang valid.'; err.classList.add('show'); return; }
-
-  // 👇 AMBIL DARI INPUT BEBAS, PISAH KOMA
   const reactionStr = getReactionStr();
-  if(!reactionStr){
-    err.textContent = 'Isi reaction dulu. Contoh: 🗿 atau 🗿,🤤,🥰,🤍';
-    err.classList.add('show');
-    return;
-  }
-  console.log('Reaction dikirim:', reactionStr);
-
+  if(!reactionStr){ err.textContent = 'Isi reaction dulu.'; err.classList.add('show'); return; }
   const btn = document.getElementById('btnSend');
   const loadingBar = document.getElementById('loadingBar');
   const loadingFill = document.getElementById('loadingFill');
@@ -392,29 +293,22 @@ async function sendReaction(){
   const loadingText = document.getElementById('loadingText');
   const resultBox = document.getElementById('resultBox');
   const resultStatus = document.getElementById('resultStatus');
-
   btn.disabled = true;
   btn.innerHTML = '<span class="spinner-mini"></span> MENGIRIM... JANGAN TUTUP';
   loadingBar.classList.add('show');
   resultBox.classList.add('show');
   resultStatus.className = 'result-status loading';
-  resultStatus.textContent = 'MENGIRIM VIA /api/rch...';
+  resultStatus.textContent = 'MENGIRIM...';
   document.getElementById('statStatus').textContent = 'Mengirim...';
-
   let pct = 0;
   const progTimer = setInterval(() => {
     pct = Math.min(pct + Math.random()*4, 92);
     loadingFill.style.width = pct + '%';
     loadingPct.textContent = Math.floor(pct) + '%';
-    loadingText.textContent = pct < 30 ? 'Menghubungi /api/rch...' : pct < 60 ? 'Server ke Worker → NexaDev...' : 'Menunggu respon WhatsApp...';
+    loadingText.textContent = pct < 30 ? 'Menghubungi...' : pct < 60 ? 'Mengirim...' : 'Menunggu respon...';
   }, 800);
-
   try{
-    const res = await fetch('/api/rch', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: url, reaction: reactionStr })
-    });
+    const res = await fetch('/api/rch', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: url, reaction: reactionStr }) });
     const json = await res.json();
     clearInterval(progTimer);
     loadingFill.style.width = '100%'; loadingPct.textContent = '100%'; loadingText.textContent = 'Selesai';
@@ -426,21 +320,20 @@ async function sendReaction(){
     clearInterval(progTimer);
     loadingBar.classList.remove('show');
     resultStatus.className = 'result-status failed'; resultStatus.textContent = 'ERROR';
-    document.getElementById('rMessage').textContent = 'Gagal fetch /api/rch: ' + e.message;
+    document.getElementById('rMessage').textContent = 'Gagal: ' + e.message;
     document.getElementById('statStatus').textContent = 'Gagal';
-    err.textContent = 'Gagal mengirim. Cek api/rch.js & Env API_KEY.'; err.classList.add('show');
+    err.textContent = 'Gagal mengirim.'; err.classList.add('show');
   }finally{
     btn.disabled = false;
     btn.innerHTML = '<svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2v7z"/></svg> KIRIM REACTION';
   }
 }
-
 function renderResult(json, url, reactionStr){
   const resultStatus = document.getElementById('resultStatus');
   const isSuccess = json.result && json.result.success;
   if(isSuccess){ resultStatus.className = 'result-status success'; resultStatus.textContent = 'BERHASIL'; }
   else { resultStatus.className = 'result-status failed'; resultStatus.textContent = 'GAGAL / TIMEOUT'; }
-  document.getElementById('rAuthor').textContent = json.author || 'NexaDev';
+  document.getElementById('rAuthor').textContent = json.author || '-';
   document.getElementById('rReaction').textContent = json.reaction || reactionStr;
   document.getElementById('rTime').textContent = json.response_time || '-';
   document.getElementById('rLimit').textContent = 'Deducted: ' + (json.limit_deducted ?? '-') + ' • Remaining: ' + (json.limit_remaining ?? '-');
@@ -467,13 +360,7 @@ function renderHistory(){
   history.forEach(h => {
     const div = document.createElement('div');
     div.className = 'history-item';
-    div.onclick = () => {
-      document.getElementById('channelUrl').value = h.url;
-      document.getElementById('reactionInput').value = h.reaction;
-      selected = parseReaction(h.reaction);
-      renderReactions();
-      window.scrollTo({top:0,behavior:'smooth'});
-    };
+    div.onclick = () => { document.getElementById('channelUrl').value = h.url; document.getElementById('reactionInput').value = h.reaction; updatePreview(); window.scrollTo({top:0,behavior:'smooth'}); };
     div.innerHTML = '<div class="history-item-icon ' + (h.success ? 'ok' : 'fail') + '">' + (h.success ? '✓' : '!') + '</div><div class="history-item-info"><b>' + escapeHtml(h.reaction) + ' • ' + (h.success ? 'Berhasil' : 'Gagal / Timeout') + '</b><span>' + escapeHtml(h.url) + '</span></div><div class="history-item-time">' + h.at + '<br>' + h.time + '</div>';
     wrap.appendChild(div);
   });
@@ -499,10 +386,10 @@ document.addEventListener('keydown', e => {
 });
 window.addEventListener('DOMContentLoaded', async () => {
   await loadConfigFromVercel();
+  updatePreview();
   const logged = sessionStorage.getItem('alyz_reaction_login');
   const user = sessionStorage.getItem('alyz_reaction_user');
   if(logged === '1' && CONFIG.loaded){ showMain(user); }
-  else { renderReactions(); }
 });
 </script>
 </body>
